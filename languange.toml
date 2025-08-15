@@ -1,0 +1,74 @@
+# Grammar untuk D2
+[[grammar]]
+name = "d2"
+source = { git = "https://git.pleshevski.ru/pleshevskiy/tree-sitter-d2", rev = "eb6910126fa392b60832d834fe6640635cd35ba8" }
+
+# ----------------- Language Server Configurations -----------------
+[language-server.gopls]
+command = "gopls"
+
+[language-server.gopls.config]
+"formatting.gofumpt" = true
+"ui.semanticTokens" = true
+
+[language-server.rust-analyzer]
+command = "rust-analyzer"
+
+[language-server.rust-analyzer.config]
+check = { command = "clippy" }
+
+[language-server.svelte-language-server]
+command = "svelteserver"
+args = ["--stdio"]
+
+[language-server.svelte-language-server.config]
+"svelte.plugin.svelte.format.config.svelteIndentScriptAndStyle" = false
+
+# ----------------- Konfigurasi Bahasa -----------------
+[[language]]
+name = "go"
+language-servers = ["gopls"]
+
+[[language]]
+name = "rust"
+language-servers = ["rust-analyzer"]
+
+[[language]]
+name = "toml"
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "toml", "--stdin-filepath", "$HELIX_BUFFER_PATH"] }
+
+[[language]]
+name = "json"
+auto-format = true
+formatter = { command = "prettier", args = ["--parser", "json", "--stdin-filepath", "$HELIX_BUFFER_PATH"] }
+
+[[language]]
+name = "javascript"
+auto-format = true
+
+[[language]]
+name = "typescript"
+auto-format = true
+
+[[language]]
+name = "markdown"
+formatter = { command = "mdformat", args = ["-"] }
+
+[[language]]
+name = "yaml"
+auto-format = true
+indent = { tab-width = 2, unit = "  " }
+formatter = { command = "prettier", args = ["--parser", "yaml", "--stdin-filepath", "$HELIX_BUFFER_PATH"] }
+
+[[language]]
+name = "d2"
+scope = "source.d2"
+file-types = ["d2"]
+comment-token = "#"
+indent = { tab-width = 2, unit = "  " }
+
+[[language]]
+name = "svelte"
+auto-format = true
+language-servers = ["svelte-language-server"]
